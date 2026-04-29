@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Aniversario - Mi Blanquita Hermosa</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Great+Vibes&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+
+    <style>
+        /* ==========================================================================
+           1. CONFIGURACIÓN INICIAL Y VARIABLES
+           ========================================================================== */
+        :root {
+            --color-bg: #0f0c29;
+            --color-bg-mid: #302b63;
+            --color-bg-light: #24243e;
+            --color-primary: #ff4d6d;
+            --color-secondary: #ff758f;
+            --color-text: #f8f9fa;
+            --color-gold: #ffd700;
+            --font-title: 'Great Vibes', cursive;
+            --font-serif: 'Cinzel', serif;
+            --font-sans: 'Montserrat', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background: linear-gradient(135deg, var(--color-bg), var(--color-bg-mid), var(--color-bg-light));
+            color: var(--color-text);
+            overflow-x: hidden;
+            background-attachment: fixed;
+        }
+
+        /* ==========================================================================
+           2. PANTALLA DE BIENVENIDA (Para activar la música en GitHub Pages)
+           ========================================================================== */
+        #welcome-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: #000;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 1s ease, visibility 1s ease;
+        }
+
+        #welcome-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .heart-btn {
+            font-size: 5rem;
+            color: var(--color-primary);
+            cursor: pointer;
+            animation: pulseHeart 1.5s infinite;
+            transition: transform 0.3s;
+            background: none;
+            border: none;
+            outline: none;
+        }
+
+        .heart-btn:hover { transform: scale(1.2); }
+
+        @keyframes pulseHeart {
+            0% { transform: scale(1); text-shadow: 0 0 20px rgba(255, 77, 109, 0.5); }
+            50% { transform: scale(1.1); text-shadow: 0 0 40px rgba(255, 77, 109, 0.8); }
+            100% { transform: scale(1); text-shadow: 0 0 20px rgba(255, 77, 109, 0.5); }
+        }
+
+        .welcome-text {
+            font-family: var(--font-serif);
+            margin-top: 20px;
+            font-size: 1.5rem;
+            letter-spacing: 3px;
+            color: rgba(255,255,255,0.8);
+        }
+
+        /* ==========================================================================
+           3. FONDOS Y PARTÍCULAS
+           ========================================================================== */
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            top: 0;
+            left: 0;
+        }
+
+        /* ==========================================================================
+           4. TIPOGRAFÍAS Y TEXTOS
+           ========================================================================== */
+        .title-elegant {
+            font-family: var(--font-title);
+            font-size: clamp(3.5rem, 8vw, 6rem);
+            color: var(--color-primary);
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+            margin-bottom: 10px;
+        }
+
+        /* TEXTO EDITABLE: Frases filosóficas */
+        .philosophical-quote {
+            font-family: var(--font-serif);
+            font-size: 1.2rem;
+            font-style: italic;
+            color: var(--color-gold);
+            max-width: 600px;
+            margin: 0 auto 40px auto;
+            line-height: 1.8;
+            opacity: 0.9;
+        }
+
+        /* ==========================================================================
+           5. CONTENEDORES PRINCIPALES
+           ========================================================================== */
+        section {
+            min-height: 100vh;
+            padding: 80px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .glass-container {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 50px 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+            max-width: 900px;
+            width: 100%;
+        }
+
+        /* ==========================================================================
+           6. RELOJ / CONTADOR
+           ========================================================================== */
+        .clock-wrapper {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .clock-item {
+            background: rgba(0,0,0,0.3);
+            border: 1px solid var(--color-primary);
+            border-radius: 15px;
+            padding: 20px;
+            min-width: 110px;
+            box-shadow: inset 0 0 15px rgba(255, 77, 109, 0.2);
+        }
+
+        .clock-number {
+            display: block;
+            font-size: 3.5rem;
+            font-weight: 600;
+            color: var(--color-text);
+            font-family: var(--font-serif);
+        }
+
+        .clock-label {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--color-secondary);
+        }
+
+        /* ==========================================================================
+           7. LÍNEA DE TIEMPO (NUESTRA HISTORIA)
+           ========================================================================== */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 50px auto;
+            text-align: left;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 2px;
+            background: var(--color-primary);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -1px;
+        }
+
+        .timeline-box {
+            padding: 20px 40px;
+            position: relative;
+            width: 50%;
+        }
+
+        .timeline-box::after {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            right: -8px;
+            background: var(--color-bg);
+            border: 4px solid var(--color-primary);
+            top: 24px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .left { left: 0; }
+        .right { left: 50%; }
+        .right::after { left: -8px; }
+
+        .timeline-content {
+            padding: 25px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+        }
+
+        .timeline-content:hover {
+            transform: scale(1.05);
+            border-color: var(--color-primary);
+        }
+
+        /* TEXTO EDITABLE: Títulos de línea de tiempo */
+        .timeline-content h3 {
+            color: var(--color-secondary);
+            font-family: var(--font-serif);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        /* ==========================================================================
+           8. GALERÍA EXACTA DE 3 FOTOS
+           ========================================================================== */
+        .gallery-container {
+            display: flex;
+            flex-direction: column;
+            gap: 60px;
+            margin-top: 50px;
+        }
+
+        .photo-row {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            background: rgba(0,0,0,0.2);
+            padding: 30px;
+            border-radius: 20px;
+            border-left: 4px solid var(--color-primary);
+        }
+
+        .photo-row.reverse {
+            flex-direction: row-reverse;
+            border-left: none;
+            border-right: 4px solid var(--color-primary);
+        }
+
+        .photo-frame {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+            position: relative;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: auto;
+            max-height: 400px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .photo-frame:hover img { transform: scale(1.1); }
+
+        .photo-text {
+            flex: 1;
+            text-align: left;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .photo-text h3 {
+            font-family: var(--font-title);
+            color: var(--color-primary);
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        /* ==========================================================================
+           9. CARTA Y CONFETI
+           ========================================================================== */
+        .love-letter {
+            text-align: justify;
+            font-size: 1.15rem;
+            line-height: 2;
+            padding: 30px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 15px;
+            margin-bottom: 40px;
+            color: #eaeaea;
+        }
+
+        .btn-surprise {
+            background: transparent;
+            color: var(--color-primary);
+            border: 2px solid var(--color-primary);
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-family: var(--font-sans);
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .btn-surprise:hover {
+            background: var(--color-primary);
+            color: white;
+            box-shadow: 0 0 20px var(--color-primary);
+            transform: translateY(-5px);
+        }
+
+        @media screen and (max-width: 768px) {
+            .timeline::after { left: 31px; }
+            .timeline-box { width: 100%; padding-left: 70px; padding-right: 25px; }
+            .timeline-box::after { left: 21px; }
+            .right { left: 0%; }
+            .photo-row, .photo-row.reverse { flex-direction: column; text-align: center; border: none; border-top: 4px solid var(--color-primary); }
+            .photo-text { text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="welcome-screen">
+        <button class="heart-btn" onclick="startExperience()">
+            <i class="fa-solid fa-heart"></i>
+        </button>
+        <p class="welcome-text">Toca el corazón para entrar</p>
+    </div>
+
+    <audio id="bg-music" loop>
+        <source src="musica1.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="particles-js"></div>
+
+    <section id="inicio">
+        <div class="glass-container" data-aos="fade-up" data-aos-duration="1500">
+            <h1 class="title-elegant">Para mi blanquita hermosa</h1>
+            
+            <p class="philosophical-quote">
+                "El amor verdadero no es solo un sentimiento pasajero, es una virtud, una elección consciente de construir juntos, de elegirnos cada día, enfrentando la vida no como dos personas separadas, sino como un solo equipo."
+            </p>
+
+            <h2 style="font-family: var(--font-serif); font-size: 1.5rem; color: #fff;">Nuestro Tiempo Juntos</h2>
+            <p style="font-size: 0.9rem; color: #aaa; margin-top: 5px;">Desde el 29 de diciembre de 2025</p>
+
+            <div class="clock-wrapper">
+                <div class="clock-item">
+                    <span class="clock-number" id="days">00</span>
+                    <span class="clock-label">Días</span>
+                </div>
+                <div class="clock-item">
+                    <span class="clock-number" id="hours">00</span>
+                    <span class="clock-label">Horas</span>
+                </div>
+                <div class="clock-item">
+                    <span class="clock-number" id="minutes">00</span>
+                    <span class="clock-label">Min</span>
+                </div>
+                <div class="clock-item">
+                    <span class="clock-number" id="seconds">00</span>
+                    <span class="clock-label">Seg</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="historia">
+        <h2 class="title-elegant" data-aos="zoom-in">Nuestra Historia</h2>
+        <div class="timeline">
+            
+            <div class="timeline-box left" data-aos="fade-right">
+                <div class="timeline-content">
+                    <h3>El Primer Mes</h3>
+                    <p>Recuerdo aun jaja cuando teníamos nervios de todo,  la primera vez que nos tomamos de la mano, cada sonrisa, descubriendo poco a poco lo increíble que eres y sintiendo cómo mi corazón empezaba a elegirte.</p>
+                </div>
+            </div>
+
+            <div class="timeline-box right" data-aos="fade-left">
+                <div class="timeline-content">
+                    <h3>El Segundo Mes</h3>
+                    <p>La confianza fue creciendo. Empezamos a compartir más entre nosotros, demostrando que la lealtad y el cariño sincero eran la base de lo nuestro.</p>
+                </div>
+            </div>
+
+            <div class="timeline-box left" data-aos="fade-right">
+                <div class="timeline-content">
+                    <h3>El Tercer Mes</h3>
+                    <p>Fue complicado, la vida nos puso obstáculos y pruebas. Pero el verdadero amor se demuestra en la tormenta. Hablamos, nos apoyamos y lo superamos juntos, demostrando que somos inquebrantables.</p>
+                </div>
+            </div>
+
+            <div class="timeline-box right" data-aos="fade-left">
+                <div class="timeline-content">
+                    <h3>Hoy: Cuatro Meses</h3>
+                    <p>Y aquí estamos. Más fuertes, más unidos que nunca. Cuatro meses de elegirnos, espero y nos sigamos eligiendo hoy y siempre te amooooooooooo.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="galeria">
+        <h2 class="title-elegant" data-aos="fade-up">Tú y Yo</h2>
+        <div class="glass-container" style="max-width: 1000px; padding: 20px;">
+            <div class="gallery-container">
+
+                <div class="photo-row" data-aos="fade-up">
+                    <div class="photo-frame">
+                        <img src="foto1.jpg" alt="Picnic en la playa">
+                    </div>
+                    <div class="photo-text">
+                        <h3>Nuestra Paz</h3>
+                        <p>Aquel día de picnic en la playa. El sonido del mar no se compara con la tranquilidad que me da estar sentado a tu lado. Contigo, cualquier lugar del mundo se siente como estar en casa.</p>
+                    </div>
+                </div>
+
+                <div class="photo-row reverse" data-aos="fade-up">
+                    <div class="photo-frame">
+                        <img src="foto2.jpg" alt="Nuestras manos">
+                    </div>
+                    <div class="photo-text">
+                        <h3>Juntos</h3>
+                        <p>En la forma tan divertida en que nos tomamos de la mano sé que no estoy solo. Es un recordatorio silencioso de que somos un equipo. Prometo sostenerla fuerte, especialmente cuando los caminos se pongan difíciles</p>
+                    </div>
+                </div>
+
+                <div class="photo-row" data-aos="fade-up">
+                    <div class="photo-frame">
+                        <img src="foto3.jpg" alt="Tu hermoso rostro">
+                    </div>
+                    <div class="photo-text">
+                        <h3>Perfectamente Tú</h3>
+                        <p>Me muestras tu carita y me hablas de tus granitos o de tus pequeños "defectos". Pero amor, quiero que entiendas algo: para mí no hay defectos. Amo cada marca, cada detalle y cada peca. Amo todo de ti, exactamente como eres, porque esa es la persona de la que me enamoré perdidamente.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="carta">
+        <div class="glass-container" data-aos="zoom-in">
+            <h2 class="title-elegant">Mi Mensaje Para Ti</h2>
+            
+            <div class="love-letter">
+                <p>
+                    Amor, ¡feliz aniversarioooooooooo! Estoy muy, muy feliz de cumplir un mes más contigo, de estar a tu lado, de dejarme compartir contigo cada parte de tu vida. Sé que te lo digo a diario que te amo, pero es porque de verdad te amo, simplemente mi corazón es quien habla.
+                </p>
+                <br>
+                <p>
+                    Eres esa personita que me hace esforzarme cada día más y más. ah pasado muchas cosas amor, pero lo hemos logrado superar, cada obstáculo que nos ha puesto la vida siempre emos salido hacia adelante, y eso me hace sentir muy, muy feliz porque sé que no importa lo que pase, siempre estaremos juntos, siempre nos apoyaremos y siempre nos amaremos. Eres mi compañera de vida, mi mejor amiga, mi confidente y mi amor eterno.
+                </p>
+                <br>
+                <p>
+                    Celebro contigo algo más que una fecha, celebro la suerte de haberte encontrado, celebro todo lo que comparto contigo, que me hace sentir el amor de una forma tan hermosa. Daría hasta mi último aliento diciéndote te amo. Feliz aniversario, amor, y no creas que este es mi último regalo, el domingo te tengo algo preparado... ¡Te amooooooooooooo!
+                </p>
+            </div>
+
+            <button class="btn-surprise" onclick="lanzarConfeti()">
+                <i class="fa-solid fa-gift"></i> Toca para una sorpresa
+            </button>
+        </div>
+    </section>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        // --- 1. FUNCIÓN DE ENTRADA Y REPRODUCCIÓN DE MÚSICA ---
+        function startExperience() {
+            // Ocultar pantalla negra
+            const welcomeScreen = document.getElementById('welcome-screen');
+            welcomeScreen.classList.add('hidden');
+            
+            // Reproducir música (Aprobado por navegadores porque hubo un clic)
+            const audio = document.getElementById('bg-music');
+            audio.play().catch(error => {
+                console.log("El navegador bloqueó el audio automático. Error: ", error);
+            });
+            
+            // Retrasar el borrado del DOM para permitir la transición
+            setTimeout(() => {
+                welcomeScreen.style.display = 'none';
+            }, 1000);
+        }
+
+        // --- 2. INICIALIZAR ANIMACIONES AL HACER SCROLL (Librería AOS) ---
+        AOS.init({
+            duration: 1200,
+            once: false,
+            offset: 100
+        });
+
+        // --- 3. LÓGICA DEL CONTADOR DESDE EL 29 DIC 2025 ---
+        // EDITAR AQUÍ: Si necesitas cambiar la fecha base, modifica esta línea
+        const fechaInicio = new Date("2025-12-29T00:00:00").getTime();
+
+        function actualizarReloj() {
+            const ahora = new Date().getTime();
+            const diferencia = ahora - fechaInicio;
+
+            const dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+            const horas = Math.floor((diferencia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutos = Math.floor((diferencia % (1000 * 60 * 60)) / (1000 * 60));
+            const segundos = Math.floor((diferencia % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = dias.toString().padStart(2, '0');
+            document.getElementById("hours").innerText = horas.toString().padStart(2, '0');
+            document.getElementById("minutes").innerText = minutos.toString().padStart(2, '0');
+            document.getElementById("seconds").innerText = segundos.toString().padStart(2, '0');
+        }
+
+        setInterval(actualizarReloj, 1000);
+        actualizarReloj(); // Ejecutar inmediatamente
+
+        // --- 4. FUNCIÓN DEL CONFETI Y MENSAJE FINAL ---
+        function lanzarConfeti() {
+            // Configuración del confeti (Librería Canvas Confetti)
+            var duration = 4000;
+            var end = Date.now() + duration;
+
+            (function frame() {
+                confetti({
+                    particleCount: 7,
+                    angle: 60,
+                    spread: 80,
+                    origin: { x: 0 },
+                    colors: ['#ff4d6d', '#ff758f', '#ffd700']
+                });
+                confetti({
+                    particleCount: 7,
+                    angle: 120,
+                    spread: 80,
+                    origin: { x: 1 },
+                    colors: ['#ff4d6d', '#ff758f', '#ffd700']
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+
+            // Mensaje emergente estilo SweetAlert
+            setTimeout(() => {
+                Swal.fire({
+                    title: '¡Felices 4 Meses!',
+                    text: 'Recuerda que el domingo nos vemos para tu sorpresa de verdad. Te amo.',
+                    icon: 'heart',
+                    iconHtml: '<i class="fa-solid fa-heart" style="color: #ff4d6d;"></i>',
+                    confirmButtonText: 'Yo también te amo',
+                    confirmButtonColor: '#ff4d6d',
+                    background: '#24243e',
+                    color: '#fff',
+                    backdrop: `rgba(0,0,0,0.8)`
+                });
+            }, 1000);
+        }
+
+        // --- 5. SISTEMA DE PARTÍCULAS / CORAZONES FLOTANTES DE FONDO (JS PURO) ---
+        // Esto creará corazones ascendentes suavemente en el fondo
+        function crearCorazonesFondo() {
+            const container = document.getElementById('particles-js');
+            const heart = document.createElement('div');
+            
+            // Símbolo del corazón
+            heart.innerHTML = '<i class="fa-solid fa-heart"></i>';
+            heart.style.position = 'absolute';
+            heart.style.color = 'rgba(255, 77, 109, 0.2)'; // Transparente para no molestar
+            heart.style.fontSize = (Math.random() * 20 + 10) + 'px'; // Tamaño aleatorio
+            heart.style.left = Math.random() * 100 + 'vw'; // Posición horizontal aleatoria
+            heart.style.top = '100vh'; // Empieza abajo
+            heart.style.zIndex = '-1';
+            heart.style.pointerEvents = 'none'; // Para que no interfiera con clics
+            
+            // Animación por JS
+            const duracion = Math.random() * 5000 + 5000; // Entre 5 y 10 segundos
+            heart.animate([
+                { transform: 'translateY(0) scale(1) rotate(0deg)', opacity: 1 },
+                { transform: `translateY(-120vh) scale(1.5) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+            ], {
+                duration: duracion,
+                easing: 'linear',
+                fill: 'forwards'
+            });
+
+            container.appendChild(heart);
+
+            // Eliminar del DOM después de la animación para no saturar la memoria
+            setTimeout(() => {
+                heart.remove();
+            }, duracion);
+        }
+
+        // Generar un corazón cada 400 milisegundos
+        setInterval(crearCorazonesFondo, 400);
+
+    </script>
+</body>
+</html>
